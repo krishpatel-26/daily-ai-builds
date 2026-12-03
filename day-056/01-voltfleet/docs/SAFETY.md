@@ -1,0 +1,2 @@
+# Safety
+Not connected to EV chargers or utility equipment. No safe-charge guarantees, no thermal protection, no certified power-flow analysis. Do not use for operational electrical control. Human-reviewed field validation required.

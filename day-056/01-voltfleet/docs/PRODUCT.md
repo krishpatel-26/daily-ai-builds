@@ -1,0 +1,2 @@
+# Potential stakeholders
+Fleet operators: target ready vehicles by departure. Depot managers: compare connector/feeder limits. Utilities: explore hypothetical load limits. Energy analysts: study simulated tariff/deadline tradeoffs. No measured commercial ROI.

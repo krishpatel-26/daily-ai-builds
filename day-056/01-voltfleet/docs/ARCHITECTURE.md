@@ -1,0 +1,2 @@
+# Architecture
+Synthetic EV generation → demand validation → half-hour resource-constrained dispatch → energy conservation and deadline tracking → matched-seed comparison → local read-only API → dashboard.

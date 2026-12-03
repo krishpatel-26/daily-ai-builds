@@ -1,0 +1,2 @@
+# Architecture
+Synthetic true trajectory → noisy acceleration / wheel velocity / occasional GPS → state prediction → scalar Kalman measurement updates → NIS outlier gating → per-tick trace → MAE and P95 analysis → dashboard.

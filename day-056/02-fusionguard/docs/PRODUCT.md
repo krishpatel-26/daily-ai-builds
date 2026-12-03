@@ -1,0 +1,2 @@
+# Potential stakeholders
+Robot OEMs, warehouse AMR fleet developers, mobile autonomy teams and QA engineers can use controlled simulated sensor faults to research localization robustness. Business value and real reliability gains remain unverified.

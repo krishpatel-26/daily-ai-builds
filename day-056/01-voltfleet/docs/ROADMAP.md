@@ -1,0 +1,2 @@
+# Roadmap
+Add observed charge curves, real arrival/departure distributions, charger failures, distribution transformer models, feeder demand charges, mixed-integer scheduling baselines and live-data validation before deployment.

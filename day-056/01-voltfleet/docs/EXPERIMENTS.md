@@ -1,0 +1,2 @@
+# Experimental plan
+Compare round-robin, deadline-first and tariff-aware heuristics over 12 matched seeds. Study completion, unmet demand, electricity cost, total synthetic penalty. Future comparison: MILP optimum, varied fleet sizes and stress tests across feeder limits.

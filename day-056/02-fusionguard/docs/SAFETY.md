@@ -1,0 +1,2 @@
+# Safety
+Educational perception algorithm only. Do not command physical robots based on this system. Real operation requires sensor calibration, SLAM, localization validation, redundancy, failure detection and independent safety systems.

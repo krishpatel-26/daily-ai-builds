@@ -1,0 +1,2 @@
+# Evaluation
+Use 12 matched synthetic seeds and compare wheel dead reckoning, ungated Kalman fusion and innovation-gated fusion. Report average absolute position error, p95 and accepted/rejected GPS counts. Extend to varying outlier rates, biases and prolonged GPS loss.

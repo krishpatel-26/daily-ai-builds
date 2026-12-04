@@ -1,0 +1,1 @@
+"""ShiftOpt industrial scheduling research."""

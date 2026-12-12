@@ -1,0 +1,19 @@
+{
+  "claim": {
+    "source_id": "machine-p4",
+    "key": "x_travel_mm",
+    "value": "500"
+  },
+  "sources": [
+    {
+      "id": "machine-p4",
+      "key": "x_travel_mm",
+      "value": "500"
+    },
+    {
+      "id": "machine-p5",
+      "key": "controller",
+      "value": "31i-A"
+    }
+  ]
+}

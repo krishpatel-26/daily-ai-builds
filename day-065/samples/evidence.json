@@ -1,0 +1,65 @@
+{
+  "expected": [
+    {
+      "key": "machine",
+      "value": "FANUC T14iFb"
+    },
+    {
+      "key": "x_travel_mm",
+      "value": "500"
+    },
+    {
+      "key": "y_travel_mm",
+      "value": "400"
+    },
+    {
+      "key": "z_travel_mm",
+      "value": "330"
+    },
+    {
+      "key": "controller",
+      "value": "31i-A"
+    },
+    {
+      "key": "tool_positions",
+      "value": "14"
+    }
+  ],
+  "extracted": [
+    {
+      "key": "machine",
+      "value": "FANUC T14iFb",
+      "source": "p2"
+    },
+    {
+      "key": "x_travel_mm",
+      "value": "500",
+      "source": "p4"
+    },
+    {
+      "key": "y_travel_mm",
+      "value": "400",
+      "source": "p4"
+    },
+    {
+      "key": "z_travel_mm",
+      "value": "300",
+      "source": "p4"
+    },
+    {
+      "key": "controller",
+      "value": "31i-A",
+      "source": ""
+    },
+    {
+      "key": "tool_positions",
+      "value": "14",
+      "source": "p4"
+    },
+    {
+      "key": "tool_positions",
+      "value": "14",
+      "source": "p4"
+    }
+  ]
+}

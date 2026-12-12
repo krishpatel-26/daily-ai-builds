@@ -1,0 +1,26 @@
+[
+  {
+    "name": "CNC-3",
+    "machining_s": 55,
+    "exchange_s": 30,
+    "cycles": 100,
+    "defects": 2,
+    "blocked_s": 150
+  },
+  {
+    "name": "CNC-4",
+    "machining_s": 65,
+    "exchange_s": 25,
+    "cycles": 100,
+    "defects": 1,
+    "blocked_s": 120
+  },
+  {
+    "name": "CNC-5 (synthetic)",
+    "machining_s": 60,
+    "exchange_s": 20,
+    "cycles": 100,
+    "defects": 3,
+    "blocked_s": 180
+  }
+]

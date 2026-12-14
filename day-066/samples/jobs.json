@@ -1,0 +1,58 @@
+[
+  {
+    "id": "LOAD-A",
+    "duration": 12,
+    "machine": "CNC-3",
+    "ready_at": 0,
+    "priority": 3,
+    "requires": []
+  },
+  {
+    "id": "UNLOAD-A",
+    "duration": 9,
+    "machine": "CNC-3",
+    "ready_at": 20,
+    "priority": 5,
+    "requires": [
+      "LOAD-A"
+    ]
+  },
+  {
+    "id": "LOAD-B",
+    "duration": 10,
+    "machine": "CNC-4",
+    "ready_at": 0,
+    "priority": 2,
+    "requires": []
+  },
+  {
+    "id": "UNLOAD-B",
+    "duration": 8,
+    "machine": "CNC-4",
+    "ready_at": 18,
+    "priority": 5,
+    "requires": [
+      "LOAD-B"
+    ]
+  },
+  {
+    "id": "PALLETIZE-A",
+    "duration": 7,
+    "machine": "OUTFEED",
+    "ready_at": 0,
+    "priority": 2,
+    "requires": [
+      "UNLOAD-A"
+    ]
+  },
+  {
+    "id": "PALLETIZE-B",
+    "duration": 7,
+    "machine": "OUTFEED",
+    "ready_at": 0,
+    "priority": 2,
+    "requires": [
+      "UNLOAD-B"
+    ]
+  }
+]

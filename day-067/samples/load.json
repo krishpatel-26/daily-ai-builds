@@ -1,0 +1,13 @@
+{
+  "part_kg": 2.1,
+  "gripper_kg": 1.4,
+  "adapter_kg": 0.4,
+  "cable_allowance_kg": 0.2,
+  "robot_rated_payload_kg": 6,
+  "working_load_fraction": 0.8,
+  "offset_x_m": 0.12,
+  "offset_y_m": 0.08,
+  "offset_z_m": 0.05,
+  "wrist_moment_limit_nm": 14,
+  "assumed_accel_g": 1.25
+}

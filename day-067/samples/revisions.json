@@ -1,0 +1,51 @@
+{
+  "old": [
+    {
+      "key": "X Travel",
+      "value": "500 mm",
+      "source": "rev1 p4"
+    },
+    {
+      "key": "Spindle speed",
+      "value": "10000 rpm",
+      "source": "rev1 p4"
+    },
+    {
+      "key": "Air pressure",
+      "value": "0.50 MPa",
+      "source": "rev1 p5"
+    },
+    {
+      "key": "Door open time",
+      "value": "7 s",
+      "source": "rev1 p8"
+    }
+  ],
+  "new": [
+    {
+      "key": "X Travel",
+      "value": "500 mm",
+      "source": "rev2 p4"
+    },
+    {
+      "key": "Spindle speed",
+      "value": "12000 rpm",
+      "source": "rev2 p4"
+    },
+    {
+      "key": "Air pressure",
+      "value": "0.50 MPa",
+      "source": "rev2 p5"
+    },
+    {
+      "key": "Door open time",
+      "value": "6 s",
+      "source": "rev2 p8"
+    },
+    {
+      "key": "CNC program",
+      "value": "O1200",
+      "source": "rev2 p9"
+    }
+  ]
+}

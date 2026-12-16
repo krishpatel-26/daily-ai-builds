@@ -1,0 +1,50 @@
+{
+  "expected": [
+    {
+      "key": "X travel",
+      "value": "500",
+      "unit": "mm"
+    },
+    {
+      "key": "Robot payload",
+      "value": "6",
+      "unit": "kg"
+    },
+    {
+      "key": "Air pressure",
+      "value": "0.5",
+      "unit": "MPa"
+    },
+    {
+      "key": "Door time",
+      "value": "7",
+      "unit": "s"
+    }
+  ],
+  "actual": [
+    {
+      "key": "X travel",
+      "value": "50",
+      "unit": "cm",
+      "source": "rev B p4"
+    },
+    {
+      "key": "Robot payload",
+      "value": "6000",
+      "unit": "g",
+      "source": "rev B p8"
+    },
+    {
+      "key": "Air pressure",
+      "value": "4",
+      "unit": "bar",
+      "source": "rev B p5"
+    },
+    {
+      "key": "Door time",
+      "value": "7000",
+      "unit": "ms",
+      "source": ""
+    }
+  ]
+}

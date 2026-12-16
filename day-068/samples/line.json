@@ -1,0 +1,8 @@
+{
+  "arrivals": 30,
+  "arrival_interval_s": 24,
+  "upstream_cycle_s": 18,
+  "downstream_cycle_s": 30,
+  "buffer_capacity": 3,
+  "warmup_s": 0
+}

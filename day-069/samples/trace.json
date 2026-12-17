@@ -1,0 +1,47 @@
+[
+  {
+    "time_s": 0,
+    "signal": "cycle_done",
+    "value": true
+  },
+  {
+    "time_s": 0.1,
+    "signal": "spindle_stopped",
+    "value": true
+  },
+  {
+    "time_s": 0.2,
+    "signal": "tool_clear",
+    "value": true
+  },
+  {
+    "time_s": 0.3,
+    "signal": "door_open",
+    "value": true
+  },
+  {
+    "time_s": 0.4,
+    "signal": "unclamp_request",
+    "value": true
+  },
+  {
+    "time_s": 0.5,
+    "signal": "part_gripped",
+    "value": true
+  },
+  {
+    "time_s": 0.6,
+    "signal": "robot_clear",
+    "value": true
+  },
+  {
+    "time_s": 0.7,
+    "signal": "machine_ready",
+    "value": true
+  },
+  {
+    "time_s": 0.8,
+    "signal": "cycle_start_request",
+    "value": true
+  }
+]

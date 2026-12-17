@@ -1,0 +1,44 @@
+[
+  {
+    "name": "cycle_done",
+    "direction": "PLC_TO_ROBOT",
+    "address": "DI001",
+    "source": "Demo I/O rev A row 1"
+  },
+  {
+    "name": "spindle_stopped",
+    "direction": "PLC_TO_ROBOT",
+    "address": "DI002",
+    "source": "Demo I/O rev A row 2"
+  },
+  {
+    "name": "tool_clear",
+    "direction": "PLC_TO_ROBOT",
+    "address": "DI003",
+    "source": "Demo I/O rev A row 3"
+  },
+  {
+    "name": "robot_clear",
+    "direction": "ROBOT_TO_PLC",
+    "address": "DO001",
+    "source": "Demo I/O rev A row 4"
+  },
+  {
+    "name": "door_open",
+    "direction": "PLC_TO_ROBOT",
+    "address": "DI004",
+    "source": "Demo I/O rev A row 5"
+  },
+  {
+    "name": "part_gripped",
+    "direction": "ROBOT_TO_PLC",
+    "address": "DO002",
+    "source": "Demo I/O rev A row 6"
+  },
+  {
+    "name": "machine_ready",
+    "direction": "PLC_TO_ROBOT",
+    "address": "DI005",
+    "source": "Demo I/O rev A row 7"
+  }
+]

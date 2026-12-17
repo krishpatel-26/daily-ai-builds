@@ -1,0 +1,30 @@
+[
+  {
+    "selected_mode": "EV",
+    "bracket_detected": false,
+    "sensor_healthy": true,
+    "part_present": true,
+    "confidence": 0.99
+  },
+  {
+    "selected_mode": "EV",
+    "bracket_detected": true,
+    "sensor_healthy": true,
+    "part_present": true,
+    "confidence": 0.98
+  },
+  {
+    "selected_mode": "NON_EV",
+    "bracket_detected": true,
+    "sensor_healthy": true,
+    "part_present": true,
+    "confidence": 0.97
+  },
+  {
+    "selected_mode": "NON_EV",
+    "bracket_detected": null,
+    "sensor_healthy": false,
+    "part_present": true,
+    "confidence": 0.2
+  }
+]

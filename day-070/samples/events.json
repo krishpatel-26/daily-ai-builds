@@ -1,0 +1,32 @@
+[
+  {
+    "time_s": 0,
+    "code": "AIR_PRESSURE_LOW",
+    "source": "PLC log 001"
+  },
+  {
+    "time_s": 3,
+    "code": "GRIP_LOST",
+    "source": "Robot log 002"
+  },
+  {
+    "time_s": 6,
+    "code": "GRIP_LOST",
+    "source": "Robot log 003"
+  },
+  {
+    "time_s": 50,
+    "code": "DOOR_TIMEOUT",
+    "source": "PLC log 004"
+  },
+  {
+    "time_s": 55,
+    "code": "SENSOR_DISAGREEMENT",
+    "source": "PLC log 005"
+  },
+  {
+    "time_s": 60,
+    "code": "PART_NOT_PRESENT",
+    "source": "Vision log 006"
+  }
+]

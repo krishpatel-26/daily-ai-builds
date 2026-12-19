@@ -1,0 +1,21 @@
+{
+  "now_s": 100,
+  "max_age_s": 2,
+  "policy": "unanimous",
+  "readings": [
+    {
+      "name": "photoelectric",
+      "detected": true,
+      "healthy": true,
+      "timestamp_s": 99.8,
+      "source": "Synthetic DI-101"
+    },
+    {
+      "name": "inductive",
+      "detected": false,
+      "healthy": true,
+      "timestamp_s": 99.6,
+      "source": "Synthetic DI-102"
+    }
+  ]
+}

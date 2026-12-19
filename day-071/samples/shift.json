@@ -1,0 +1,8 @@
+{
+  "label": "Shift 1",
+  "planned_minutes": 480,
+  "breaks_minutes": 30,
+  "downtime_minutes": 30,
+  "cycle_seconds": 85,
+  "yield_fraction": 0.98
+}

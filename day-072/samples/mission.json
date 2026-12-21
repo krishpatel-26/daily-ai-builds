@@ -1,0 +1,33 @@
+{
+  "mission_id": "AMR-072",
+  "waypoints": [
+    [
+      0,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      15,
+      0
+    ]
+  ],
+  "payload_kg": 60,
+  "speed_mps": 1,
+  "battery_wh": 800,
+  "reserve_percent": 20,
+  "energy_wh_per_m": 0.12,
+  "idle_power_w": 30,
+  "dwell_seconds": 15,
+  "max_payload_kg": 100
+}

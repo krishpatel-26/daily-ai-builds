@@ -1,0 +1,32 @@
+[
+  {
+    "signal": "machine_cycle_done",
+    "address": "DI001",
+    "source": "synthetic IO-1"
+  },
+  {
+    "signal": "spindle_stopped",
+    "address": "DI002",
+    "source": "synthetic IO-2"
+  },
+  {
+    "signal": "door_open",
+    "address": "DI003",
+    "source": "synthetic IO-3"
+  },
+  {
+    "signal": "grip_confirmed",
+    "address": "DI004",
+    "source": "synthetic IO-4"
+  },
+  {
+    "signal": "robot_clear",
+    "address": "DO001",
+    "source": "synthetic IO-5"
+  },
+  {
+    "signal": "chuck_released",
+    "address": "DI005",
+    "source": "synthetic IO-6"
+  }
+]

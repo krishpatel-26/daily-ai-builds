@@ -1,0 +1,14 @@
+{
+  "name": "kitsight-lotlens",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Inspect a fixed tray from pixels and trace material exposure through assembly records",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.js",
+    "benchmark": "node benchmark.js",
+    "trace": "node cli.js"
+  }
+}

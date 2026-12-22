@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f4">
+<title>KitSight + LotLens · Krish Patel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17201e"/><path d="M7 8v16h5v-6l7 6h7l-9-8 8-8h-7l-6 6V8z" fill="#c0fa68"/></svg>Krish Patel</div>
+  <nav aria-label="Applications"><button id="kitTab" aria-pressed="true"><span class="scanIcon"></span>KitSight</button><button id="lotTab" aria-pressed="false"><span class="lotIcon">⌘</span>LotLens</button></nav>
+  <div class="local"><span></span>Runs locally</div>
+</div></header>
+<main class="wrap">
+<section id="kit">
+ <div class="title"><div><div class="kicker">01 / KIT<span>SIGHT</span></div><h1>Check the kit</h1></div>
+ <div class="tools"><select id="scenario" aria-label="Example tray"><option value="mixed">Tray 01 · Full count</option><option value="good">Tray 02 · Control</option><option value="missing">Tray 03 · Two faults</option><option value="unknown">Tray 04 · Unfamiliar part</option><option value="photo" disabled hidden>My tray photo</option></select><button id="photos">Load photos</button></div></div>
+ <div class="split">
+  <section class="trayPanel">
+   <div class="trayTop"><span id="trayID">KIT-1042</span><span id="source">SYNTHETIC TRAY</span></div>
+   <div id="tray" aria-label="Twelve inspection positions"></div>
+   <div class="trayFoot"><span id="trayNote">Choose a slot to see its reference</span><button id="raw">Save PNG ↓</button></div>
+  </section>
+  <section class="panel summary">
+   <div class="row"><div class="kicker">Inspection</div><span class="pill" id="verdict"></span></div>
+   <div id="score"></div><div id="stripe"></div>
+   <div id="detail" aria-live="polite"></div>
+   <div class="actions"><button id="scan" class="primary">Inspect all slots <span>→</span></button>
+   <button id="handoff" class="primary" hidden></button>
+   <div class="row"><button class="link" id="again" hidden>Reset inspection</button><button class="link" id="report" hidden>Export JSON ↓</button></div></div>
+  </section>
+ </div>
+ <details class="help"><summary>How it works and how to test your own kit</summary>
+ <p>Each row has four equal positions. Row A contains screw heads, B contains hex nuts and C contains flat washers. Use bright parts on a plain dark background, centered in their slots. Each part should span about 55–65% of its cell. Avoid shadows, touching parts, text and glare.</p>
+ <p>Use Load photos to provide a checked reference tray and then a second tray to inspect. Select the four outside corners of the 4 × 3 grid on both photos. For an import test, save the control and full-count trays as PNGs. Photos stay in this tab and are discarded when the page reloads.</p>
+ <p>A local classifier compares each silhouette with five nearby examples. A large distance, an ambiguous match or an unclear contour sends the part to review. An empty result means little foreground was detected. The classifier cannot verify thread pitch, material, hidden parts or exact dimensions. A person should verify each finding.</p></details>
+</section>
+<section id="lot" hidden>
+ <div class="title"><div><div class="kicker">02 / LOT<span>LENS</span></div><h1>Trace the lot</h1></div>
+ <div class="tools"><button id="loadCSV">Import CSV</button><input id="fileCSV" type="file" accept=".csv,text/csv" hidden><button id="exportCSV" class="primary">Export review list ↓</button></div></div>
+ <div class="lotBar"><div class="tools"><label for="lotSelect">Source lot</label><select id="lotSelect"></select></div><div class="lotMeta" id="dataset"></div><button class="link" id="resetData">Restore example</button></div>
+ <div class="stats" id="totals"></div>
+ <div class="split traceGrid">
+  <section class="panel mapPanel">
+   <div class="row"><h2 id="mapTitle"></h2><div class="kicker">Order map</div></div>
+   <div id="map"></div>
+   <div class="legend"><span><i class="linked"></i>Linked</span><span><i class="unknown"></i>Incomplete</span><span><i class="other"></i>No link found</span></div>
+   <div class="row nums" id="stages"></div>
+   <p class="muted">Stage counts cover linked orders only. Select a square to inspect its records.</p>
+  </section>
+  <section class="panel evidence">
+   <div class="row"><div class="kicker">Evidence trail</div><span id="stage" class="pill"></span></div>
+   <h2 id="orderId"></h2><p id="why"></p>
+   <div id="path"></div><div id="allLots"></div>
+  </section>
+ </div>
+ <section class="panel records">
+  <div class="row"><h2>Order records</h2><div class="tools"><input id="query" type="search" placeholder="Find an order" aria-label="Search by order ID"><select id="filter" aria-label="Filter orders"><option value="review">Review list</option><option value="linked">Linked</option><option value="unknown">Incomplete</option><option value="other">No link found</option><option value="all">All orders</option></select></div></div>
+  <div id="list"></div><div class="row"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+ </section>
+ <details class="help"><summary>Data format and interpretation</summary>
+ <p>Links show possible exposure. A link alone cannot confirm a defect. The tool follows recorded inputs only. Where a parent record is missing, affected paths remain incomplete even if a link also exists. Silent omissions cannot be detected.</p>
+ <p>Use a CSV header of <code>id,type,parents,stage</code>. A lot has no parents. An assembly or order lists input IDs separated by |. Use ? for a missing scan. Only orders have a stage (Packed, Shipped or Returned). The example uses 1,000 fictional orders. Imported data stays in this tab.</p>
+ <button id="sampleCSV">Download example CSV ↓</button></details>
+</section>
+<footer><span>DAY 073 / 365 &nbsp; · &nbsp; KRISH PATEL</span><span>Prototype for manual review</span></footer>
+</main>
+<dialog id="align">
+ <div class="row"><h2 id="step"></h2><button id="cancel">Close</button></div>
+ <p>Use a 4 × 3 grid on a dark surface. Fit four screws in row A, four hex nuts in B and four washers in C on the reference tray.</p>
+ <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+ <div id="instructions" aria-live="polite"></div><canvas id="guide" hidden></canvas>
+ <div class="row"><button id="full">Use entire frame</button><button id="clear">Undo</button><button id="apply" class="primary">Continue →</button></div>
+ <p id="warning" role="alert"></p>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+ "name":"metals-evidence-lab",
+ "version":"1.0.0",
+ "private":true,
+ "engines":{"node":">=20"},
+ "scripts":{"test":"node --test tests/*.test.js","study":"node cli.js data/paired.csv out","build":"node build.js data/paired.csv"}
+}

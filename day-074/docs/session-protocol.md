@@ -1,0 +1,7 @@
+# Separate intraday diagnostic | XAU/USD
+
+The daily directional model failed its predeclared checks. This additional exploratory test uses hourly bars. It cannot rescue the original result or serve as a second untouched holdout. There is overlap with both the daily study and published work. There is no hour optimization.
+
+Blose and Gondhalekar (2014) studied overnight versus day returns in gold futures and an ETF. Wei (2026, working paper) decomposed spot metal returns by session over 22 July 2024 through 7 August 2026. Test a specific practical question. Would buying gold at 00:00 UTC and selling at 08:00 UTC each weekday have survived costs? The window runs from 05:30 to 13:30 India time.
+
+Use hourly open marks labeled 00:00 and 08:00 UTC in the same day, not extremes or earlier quotes. Exclude a date without both observed marks and report gaps. Real execution and missed exits could be worse. No position crosses 17:00 New York in the model. No leverage, no interest, full notional, equal starting capital per simulation. Buy and sell incur the same one-way half spread plus slippage as the daily gold leg. Test twice those costs. Report the gross geometric break-even round-trip cost and the paired 20-session bootstrap mean versus cash. Split the sample into January 2015 through 21 July 2024, the overlapping paper dates, and the short remainder through 30 November 2026. Include the full period. Do not present a favorable subsample as a discovery.

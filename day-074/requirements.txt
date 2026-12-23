@@ -1,0 +1,2 @@
+# Only required to reproduce the pinned historical feed
+pyarrow>=16

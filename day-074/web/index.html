@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Metals Lab · Krish Patel</title>
+<style>/*CSS*/</style></head>
+<body>
+<header><div class="wrap top">
+ <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#eec478"/><path d="M7 28 15 11h5l-8 17zm10 0 8-17h4l5 17h-5l-3-9-4 9z" fill="#102027"/></svg>Metals Lab</div>
+ <nav aria-label="Tools"><button data-page="daily" aria-pressed="true">Daily study</button><button data-page="asia">Gold session</button><button data-page="size">Position size</button><button data-page="journal">Trade log</button></nav>
+ <div class="tag">OFFLINE &nbsp; / &nbsp; RESEARCH</div>
+</div></header>
+<main class="wrap">
+<section id="daily">
+ <div class="line heading"><div><div class="eyebrow">01 &nbsp; / &nbsp; XAU/USD + XAG/USD</div><h1>Does trend trading pay?</h1></div>
+ <div class="tools"><select id="scope" aria-label="Market"><option value="both">Both metals</option><option value="gold">Gold only</option><option value="silver">Silver only</option></select><select id="window" aria-label="Sample period"><option value="holdout">Holdout · 2021–26</option><option value="validation">Validation · 2016–20</option><option value="development">Development · 2008–15</option><option value="all">All three · 2008–26</option></select></div>
+ </div>
+ <div class="strip"><span id="dataInfo"></span><div class="tools"><button id="resetImport" hidden>Restore archive</button><button id="loadData">Import D1 files</button><button id="dailyExport" class="light">Export ledger ↓</button></div></div>
+ <div class="tiles" id="summary"></div>
+ <div class="grid">
+  <article><div class="line"><h2>Growth of $10,000</h2><span class="mono" id="viewTag"></span></div>
+    <div class="legend"><span>Trend</span><span>Long-only control</span></div>
+    <div class="plot" id="growth"></div><div class="read" id="growthRead"></div>
+    <p class="hint">Both portfolios use the same absolute target sizes. The control keeps them long. Actual holdings can drift between fills.</p>
+  </article>
+  <article><div class="eyebrow">Original combined test</div><div id="gate"></div>
+  <p class="hint">Fixed before testing. These checks always use the original sample and costs. Changing the chart does not change the original conclusion.</p></article>
+ </div>
+ <article class="costs"><div class="line"><h2>Model your trading costs</h2><button class="ghost" id="base">Reset assumptions</button></div>
+ <div id="costFields" class="inputs"></div><p class="hint">One basis point (bp) is 0.01% of notional. Half spread and slippage apply per side. Funding is an assumed annual charge on each position. Cash earns zero. The gold session tab shares your gold execution costs.</p>
+ <div class="line"><button class="light" id="apply">Recalculate both studies</button><span id="costState" role="status"></span></div></article>
+ <div class="two">
+ <article><h2>Stress tests</h2><div id="stress"></div></article>
+ <article><h2>Does direction help?</h2><div id="inference"></div></article>
+ </div>
+ <div class="two">
+ <article><h2>Calendar returns</h2><div id="years"></div><p id="concentration"></p><p class="hint">First and last years may be partial. The passive portfolio holds fixed units after entry and can have higher risk.</p></article>
+ <article><h2>Where the P&amp;L came from</h2><div id="attribution"></div><p class="hint">Dollar contributions include both trading directions. Gross P&amp;L less execution and holding costs equals the change in a simulated $10,000 account.</p></article>
+ </div>
+ <article><div class="line"><h2>Signal anatomy</h2><span class="mono" id="asof"></span></div><div id="signals"></div><p class="hint">This is an end-of-sample diagnostic. Signals use three trailing return signs and a volatility budget. Model fills occur one session later. The final backtest mark closes all holdings. No live quotes or order placement.</p></article>
+ <details><summary>Method, source data and limitations</summary>
+ <p>The two weekday close series are rebased to 100. The source is bunqi’s OANDA-labeled XAUUSD_Gold and XAGUSD_Silver archives on Hugging Face. They contain historical price bars without verified executable bid and ask fills. The original filtered panel spans 20 March 2006 through 30 November 2026. The panel drops unmatched dates and keeps large price moves. Prices are research inputs and may contain vendor errors.</p>
+ <p>Each leg votes on 63, 126 and 252 sessions. We weight inversely to the higher of fast and slow exponentially weighted volatility, with an 8% floor. A correlation adjustment and a 10% all-long volatility budget constrain exposure. Target gross weight is at most 100%. A three percentage point band reduces turnover. Daily marks can miss intraday losses.</p>
+ <p>The test uses historical data, fixed costs and continuous unit sizes. It excludes taxes, rejected fills, minimum commissions, interest on idle cash and margin calls. Financing rates may be credits or charges in real life. The passive comparison here is also charged financing. The stress tests are illustrations. A backtest cannot establish future profitability.</p>
+ <p>Research sources include Moskowitz, Ooi &amp; Pedersen (2012), Kim, Tse &amp; Wald (2016), Schweikert (2018) and Künsch (1989). Full methodology and paper links are in the repository.</p></details>
+</section>
+<section id="asia" hidden>
+ <div class="heading line"><div><div class="eyebrow">02 &nbsp; / &nbsp; XAU/USD · INTRADAY</div><h1>Can the morning move cover costs?</h1></div><button class="light" id="hourExport">Export sessions ↓</button></div>
+ <div class="strip"><span>Buy at 00:00 UTC and sell at 08:00 UTC &nbsp;·&nbsp; 05:30–13:30 IST</span><select id="section" aria-label="Session sample"><option value="full">Full sample</option><option value="earlier">Before paper sample</option><option value="paper">Paper sample</option><option value="later">After paper sample</option></select></div>
+ <div id="sessionTiles" class="tiles"></div>
+ <div class="grid">
+ <article><h2>Gold session equity</h2><div class="legend"><span>After costs</span><span>Before costs</span></div>
+ <div id="hour" class="plot"></div><div class="read" id="hourRead"></div><p class="hint" id="hourNote"></p></article>
+ <article><h2>Break-even cost</h2><div id="threshold"></div>
+ <label>Round trip in basis points<input type="range" min="0" max="20" step="any" value="6" id="feeSlider"></label><button id="syncFee">Use daily study costs</button>
+ <p class="hint">Change just the session cost with this slider. One basis point is $1 per $10,000 of notional.</p></article>
+ </div>
+ <div class="two"><article><h2>Cost sensitivity</h2><div id="fees"></div></article>
+ <article><h2>How to read this experiment</h2><p id="hrStats"></p>
+ <p>Each observation uses hourly opening marks on the same weekday. The trade assumes full notional and no overnight funding. Hourly opens cannot guarantee exact fills. Three dates had only one mark, so the test excludes them, including 30 November 2026.</p>
+ <p>Exploratory, with dates overlapping Wei (2026). This is a separate fixed-window test. The short period following that paper is particularly sensitive to annualization. This tab always uses the archive, even after importing daily bars.</p></article></div>
+</section>
+<section id="size" hidden>
+ <div class="heading"><div class="eyebrow">03 &nbsp; / &nbsp; PAPER TRADE</div><h1>What would a stop cost?</h1></div>
+ <div class="strip"><span>Illustrative USD account. Replace all sample prices, fees and contract terms with your own before evaluating a setup.</span><button id="sampleSize">Reset example</button></div>
+ <div class="grid"><article><div class="line"><h2>Hypothetical setup</h2><select id="side" aria-label="Side"><option value="long">Long</option><option value="short">Short</option></select></div>
+ <div class="inputs setup" id="sizeFields"></div><p class="hint">Use midpoint prices in USD per troy ounce. Lot terms differ by broker. A round trip pays one full spread plus two slippage allowances plus commission. Funding uses the entry price and calendar days.</p></article>
+ <article><div class="eyebrow">No leverage · single trade</div><div id="sized" aria-live="polite"></div></article></div>
+ <details><summary>What the risk estimate leaves out</summary><p>Size rounds down to a valid lot increment under both the chosen loss budget and the 100% midpoint notional ceiling. A trade below minimum size returns zero. A stop can fill worse than requested. The gap example adds one more full stop distance to the loss. This tool assumes a flat starting account and ignores any open correlated positions, taxes and margin rules. Break-even win rate assumes identical planned wins and losses on every completed trade.</p></details>
+</section>
+<section id="journal" hidden>
+ <div class="heading"><div class="eyebrow">04 &nbsp; / &nbsp; PERSONAL EVIDENCE</div><h1>Are your trades paying for themselves?</h1></div>
+ <div class="strip"><span>Files stay in this tab. Use closed trades, in ascending order by entry date.</span><div class="tools"><button id="template">Template ↓</button><button class="light" id="loadTrades">Import trade CSV</button><input type="file" accept=".csv" id="tradeFile" hidden></div></div>
+ <div id="personal"></div>
+ <article><h2>How to prepare your file</h2><p>Use one line per closed trade with no currency symbols or thousands separators. Record gross profit or loss before costs. Include execution and financing charges in cost_usd once. If spreads are already included in fills, do not deduct them again.</p>
+ <pre>date,symbol,gross_usd,cost_usd,risk_usd
+2026-03-04,XAUUSD,42,3,25
+2026-03-05,XAGUSD,-18,2,20</pre>
+ <p>These rows only show the format. Risk means dollars at risk when the trade was planned. A result of +1R means the net profit equaled this amount. The interval requires 40 or more active dates and resamples five consecutive active dates at a time, keeping trades from the same date together. It cannot account for selective logging.</p></article>
+</section>
+<footer><span>KRISH PATEL &nbsp; / &nbsp; DAY 074</span><span>Historical research and paper trading only</span></footer>
+</main>
+<dialog id="importer"><div class="line"><h2>Load daily closes</h2><button id="closeModal">Close</button></div>
+<p>Use completed bars only. Both metals need matching weekday dates and the same session cut. Supply at least 320 rows, in ascending order. A custom run uses every date after the warmup and has no independent holdout.</p>
+<label>Combined CSV with date,xauusd,xagusd<input id="combined" type="file" accept=".csv,.txt,.tsv"></label>
+<p>Or use separate CSV or tab-delimited files with date and close columns. Daily MT-style headers and YYYY.MM.DD dates are accepted.</p>
+<label>Gold D1<input type="file" id="goldD"></label><label>Silver D1<input type="file" id="silverD"></label>
+<p>Only plain numeric prices with decimal points are supported. Use UTF-8. Dates must represent the completed session, with no duplicate days.</p>
+<button class="light" id="importNow">Run custom history</button><p id="importErr" role="alert"></p></dialog>
+<div id="issue" role="alert" hidden></div>
+<script>/*JS*/</script>
+</body></html>

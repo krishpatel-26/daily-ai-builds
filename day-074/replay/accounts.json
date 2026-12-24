@@ -1,0 +1,212 @@
+{
+  "development": {
+    "trend": {
+      "sessions": 2078,
+      "fills": 497,
+      "segments": 418,
+      "growth": 0.25770382,
+      "gold": 0.17420745,
+      "silver": 0.23386785,
+      "fees": 0.03304191,
+      "carry": 0.11732947,
+      "roundingResidual": -9e-8,
+      "maxDrawdown": -0.13960443,
+      "worstSegment": {
+        "first": "2011-05-02",
+        "last": "2011-05-06",
+        "growth": -0.05799734
+      }
+    },
+    "matched": {
+      "sessions": 2078,
+      "fills": 338,
+      "segments": 418,
+      "growth": -0.10882551,
+      "gold": 0.05232944,
+      "silver": 0.01000915,
+      "fees": 0.01980921,
+      "carry": 0.15135489,
+      "roundingResidual": -1e-8,
+      "maxDrawdown": -0.34214049,
+      "worstSegment": {
+        "first": "2013-04-15",
+        "last": "2013-04-19",
+        "growth": -0.05895952
+      }
+    },
+    "stress": {
+      "sessions": 2078,
+      "fills": 496,
+      "segments": 418,
+      "growth": 0.10375907,
+      "gold": 0.16477682,
+      "silver": 0.21983217,
+      "fees": 0.06105599,
+      "carry": 0.219794,
+      "roundingResidual": 7e-8,
+      "maxDrawdown": -0.15686365,
+      "worstSegment": {
+        "first": "2011-05-02",
+        "last": "2011-05-06",
+        "growth": -0.05867696
+      }
+    },
+    "delay": {
+      "sessions": 2078,
+      "fills": 491,
+      "segments": 418,
+      "growth": 0.28437078,
+      "gold": 0.20512904,
+      "silver": 0.23077129,
+      "fees": 0.03325702,
+      "carry": 0.11827252,
+      "roundingResidual": -2e-8,
+      "maxDrawdown": -0.13123573,
+      "worstSegment": {
+        "first": "2011-05-02",
+        "last": "2011-05-06",
+        "growth": -0.06514667
+      }
+    }
+  },
+  "validation": {
+    "trend": {
+      "sessions": 1292,
+      "fills": 333,
+      "segments": 262,
+      "growth": -0.00845423,
+      "gold": 0.10989532,
+      "silver": -0.00223814,
+      "fees": 0.02904205,
+      "carry": 0.0870695,
+      "roundingResidual": 1.4e-7,
+      "maxDrawdown": -0.15424375,
+      "worstSegment": {
+        "first": "2020-02-24",
+        "last": "2020-02-28",
+        "growth": -0.03263283
+      }
+    },
+    "matched": {
+      "sessions": 1292,
+      "fills": 241,
+      "segments": 262,
+      "growth": 0.17663744,
+      "gold": 0.17740959,
+      "silver": 0.14062876,
+      "fees": 0.02153423,
+      "carry": 0.11986668,
+      "roundingResidual": 0,
+      "maxDrawdown": -0.16200532,
+      "worstSegment": {
+        "first": "2020-03-09",
+        "last": "2020-03-13",
+        "growth": -0.04189213
+      }
+    },
+    "stress": {
+      "sessions": 1292,
+      "fills": 336,
+      "segments": 262,
+      "growth": -0.12439318,
+      "gold": 0.10040422,
+      "silver": -0.00631365,
+      "fees": 0.05503783,
+      "carry": 0.16344588,
+      "roundingResidual": -5e-8,
+      "maxDrawdown": -0.21197021,
+      "worstSegment": {
+        "first": "2020-02-24",
+        "last": "2020-02-28",
+        "growth": -0.03347162
+      }
+    },
+    "delay": {
+      "sessions": 1292,
+      "fills": 335,
+      "segments": 262,
+      "growth": -0.07323583,
+      "gold": 0.06638431,
+      "silver": -0.02748267,
+      "fees": 0.02826081,
+      "carry": 0.08387664,
+      "roundingResidual": -3e-8,
+      "maxDrawdown": -0.20524475,
+      "worstSegment": {
+        "first": "2020-03-09",
+        "last": "2020-03-13",
+        "growth": -0.0382833
+      }
+    }
+  },
+  "holdout": {
+    "trend": {
+      "sessions": 1526,
+      "fills": 402,
+      "segments": 309,
+      "growth": 0.10716415,
+      "gold": 0.1560571,
+      "silver": 0.05827164,
+      "fees": 0.02360232,
+      "carry": 0.08356217,
+      "roundingResidual": -1.1e-7,
+      "maxDrawdown": -0.26332071,
+      "worstSegment": {
+        "first": "2025-03-31",
+        "last": "2025-04-04",
+        "growth": -0.03609225
+      }
+    },
+    "matched": {
+      "sessions": 1526,
+      "fills": 289,
+      "segments": 309,
+      "growth": 0.30560047,
+      "gold": 0.28167367,
+      "silver": 0.15381139,
+      "fees": 0.01715294,
+      "carry": 0.11273173,
+      "roundingResidual": 7e-8,
+      "maxDrawdown": -0.1449751,
+      "worstSegment": {
+        "first": "2026-11-16",
+        "last": "2026-11-20",
+        "growth": -0.03653968
+      }
+    },
+    "stress": {
+      "sessions": 1526,
+      "fills": 400,
+      "segments": 309,
+      "growth": -0.02005295,
+      "gold": 0.1350984,
+      "silver": 0.04662911,
+      "fees": 0.04504868,
+      "carry": 0.15673177,
+      "roundingResidual": -2e-8,
+      "maxDrawdown": -0.30714648,
+      "worstSegment": {
+        "first": "2025-03-31",
+        "last": "2025-04-04",
+        "growth": -0.03676408
+      }
+    },
+    "delay": {
+      "sessions": 1526,
+      "fills": 400,
+      "segments": 309,
+      "growth": 0.17880129,
+      "gold": 0.21847028,
+      "silver": 0.0723362,
+      "fees": 0.02434419,
+      "carry": 0.08766123,
+      "roundingResidual": 2.3e-7,
+      "maxDrawdown": -0.23077875,
+      "worstSegment": {
+        "first": "2023-12-04",
+        "last": "2023-12-08",
+        "growth": -0.03787901
+      }
+    }
+  }
+}

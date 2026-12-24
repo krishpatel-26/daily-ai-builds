@@ -62,6 +62,8 @@ Results include normalized USD ledgers, simulated trade amounts, financing, exec
 
 ## Verification
 
+The [weekly regression catalog](replay/README.md) covers 988 calendar weeks and four daily simulation paths. Run `node replay/cli.js --offline` to check the saved records or `node replay/cli.js --check` after importing the pinned daily CSV to recompute them. The command `npm run summary` reconstructs returns, financing and execution costs for all twelve accounts from the saved records.
+
 ```sh
 node --test tests/*.test.js
 python tests/reconcile.py

@@ -3,5 +3,5 @@
  "version":"1.0.0",
  "private":true,
  "engines":{"node":">=20"},
- "scripts":{"test":"node --test tests/*.test.js","study":"node cli.js data/paired.csv out","build":"node build.js data/paired.csv"}
+ "scripts":{"replay":"node replay/cli.js --check","audit":"node replay/cli.js --offline","summary":"node replay/summary.js","test":"node --test tests/*.test.js","study":"node cli.js data/paired.csv out","build":"node build.js data/paired.csv"}
 }

@@ -1,0 +1,132 @@
+{
+  "echo": {
+    "aisles": [
+      {
+        "policy": "active",
+        "trials": 300,
+        "correct": 300,
+        "wrong": 0,
+        "unresolved": 0,
+        "medianCorrectScans": 5
+      },
+      {
+        "policy": "random",
+        "trials": 300,
+        "correct": 198,
+        "wrong": 1,
+        "unresolved": 101,
+        "medianCorrectScans": 9
+      }
+    ],
+    "dock": [
+      {
+        "policy": "active",
+        "trials": 300,
+        "correct": 299,
+        "wrong": 1,
+        "unresolved": 0,
+        "medianCorrectScans": 4
+      },
+      {
+        "policy": "random",
+        "trials": 300,
+        "correct": 273,
+        "wrong": 1,
+        "unresolved": 26,
+        "medianCorrectScans": 7
+      }
+    ],
+    "mirror": [
+      {
+        "policy": "active",
+        "trials": 300,
+        "correct": 0,
+        "wrong": 0,
+        "unresolved": 300,
+        "medianCorrectScans": null
+      },
+      {
+        "policy": "random",
+        "trials": 300,
+        "correct": 0,
+        "wrong": 0,
+        "unresolved": 300,
+        "medianCorrectScans": null
+      }
+    ]
+  },
+  "drift": {
+    "reference": {
+      "total": 400,
+      "correct": 397,
+      "review": 2,
+      "wrong": 1,
+      "counts": [
+        [
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          99,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          98,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0
+        ]
+      ]
+    },
+    "shifted": {
+      "total": 400,
+      "correct": 257,
+      "review": 128,
+      "wrong": 15,
+      "counts": [
+        [
+          53,
+          0,
+          0,
+          0,
+          47
+        ],
+        [
+          6,
+          47,
+          0,
+          0,
+          47
+        ],
+        [
+          9,
+          0,
+          58,
+          0,
+          33
+        ],
+        [
+          0,
+          0,
+          0,
+          99,
+          1
+        ]
+      ]
+    }
+  }
+}

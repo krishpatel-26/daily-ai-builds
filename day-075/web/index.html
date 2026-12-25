@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1014">
+<title>Vector · Robotics Lab</title>
+<style>/* style */</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="33" height="34" viewBox="0 0 34 34" aria-hidden="true"><path fill="currentColor" d="M1 3h8l8 15 8-15h8L17 32z"/><path fill="currentColor" d="M13 3h8l-4 8z"/></svg>Vector<span>Robotics Lab</span></div>
+<nav aria-label="Experiments">
+<button class="tab active" id="navEcho" data-icon="radar" aria-pressed="true">EchoNav</button>
+<button class="tab" id="navDrift" data-icon="wave" aria-pressed="false">DriftLens</button>
+</nav>
+<div class="tools"><button id="bench" class="line" data-icon="chart">Benchmarks</button><button class="icon" id="help" data-icon="help" aria-label="Field guide" title="Field guide"></button></div>
+</div></header>
+<main class="wrap">
+<section id="echo">
+<div class="headline"><div><h1>Active localization</h1><p>Can one robot tell identical aisles apart?</p></div>
+<div class="toolbar">
+<label class="select"><i data-icon="layers"></i><select id="map" aria-label="Warehouse map"><option value="aisles">Twin racks</option><option value="dock">Freight depot</option><option value="mirror">Perfect symmetry</option></select></label>
+<label class="select"><i data-icon="fork"></i><select id="policy" aria-label="Search policy"><option value="active">Active search</option><option value="random">Random walk</option></select></label>
+<button class="icon" id="exportMap" data-icon="export" aria-label="Export run JSON" title="Export run JSON"></button>
+</div></div>
+<div class="layout">
+<div class="panel stage">
+<div class="viewport">
+<canvas id="scene" role="img" aria-label="Warehouse map with possible robot positions and range beams"></canvas>
+<div class="hud"><div class="stamp"><span class="dot"></span> Simulation <span id="scanNo"></span></div>
+<div class="tog"><button class="on" id="iso" aria-pressed="true">3D</button><button id="plan" aria-pressed="false">Top</button></div></div>
+<div class="legend"><span><b class="beam"></b>Range beams</span><span><b class="path"></b>Planned path</span><button id="truth" class="light" data-icon="eye" aria-pressed="false">Reveal start</button></div>
+</div>
+<div class="controls">
+<button class="primary" id="run"></button><button class="icon" id="step" data-icon="step" aria-label="Advance one scan" title="Advance one scan"></button>
+<button class="icon" id="reset" data-icon="reset" aria-label="Restart episode" title="Restart episode"></button>
+<input id="position" type="range" min="0" max="4" value="0" step="1" aria-label="Scan replay">
+<button id="speed" class="light" aria-label="Change playback speed">1×</button>
+</div>
+</div>
+<aside class="panel inspector">
+<div class="sidehead"><h2>Location belief</h2><div class="pill" id="state"></div></div>
+<div class="bars" id="belief"></div>
+<div class="pair"><div>Uncertainty<strong id="entropy"></strong></div><div>Distance<strong id="distance"></strong></div></div>
+<div class="action"><div class="micro" id="nextlabel">Next move</div><h3 id="action"></h3><p id="explain"></p></div>
+<div class="beamchart"><div class="sidehead"><h4>Range scan</h4><span class="mono" id="good"></span></div><div id="readings"></div></div>
+</aside>
+</div>
+<div class="panel settings">
+<div class="slider"><label for="noise">Beam error <b id="noiseVal"></b></label><input type="range" min="1" max="55" id="noise" value="12"></div>
+<div class="slider"><label for="loss">Dropout <b id="lossVal"></b></label><input type="range" min="0" max="100" id="loss" value="12"></div>
+<button class="line" id="newRun" data-icon="dice">New trial</button>
+<button class="line" id="edit" data-icon="edit">Edit map</button>
+</div>
+</section>
+<section hidden id="drift">
+<div class="headline"><div><h1>Motion diagnostics</h1><p>Compare wheel, LiDAR and IMU motion over a two-second window.</p></div>
+<div class="toolbar">
+<label class="select"><i data-icon="wave"></i><select id="signal" aria-label="Sensor scenario">
+<option value="file" hidden>Imported log</option><option value="slip" selected>Wheel slip</option><option value="gyro">Gyro bias</option><option value="freeze">LiDAR freeze</option><option value="clean">Nominal run</option><option value="compound">Mixed faults</option><option value="idle">Stationary</option></select></label>
+<input type="file" hidden id="uploader" accept=".csv,text/csv">
+<button id="upload" data-icon="import" class="line">Load CSV</button><button class="icon" id="exportDrift" data-icon="export" aria-label="Export diagnosis JSON" title="Export diagnosis JSON"></button>
+</div></div>
+<div class="layout">
+<div class="panel stage">
+<div class="traceview"><div class="traceheader"><div class="stamp" id="source"></div><div id="clock" class="mono"></div></div>
+<canvas id="traces" role="img" aria-label="Linked velocity and yaw plots with selected diagnostic window"></canvas>
+</div>
+<div class="controls"><button id="watch" class="primary"></button><button id="rewind" data-icon="reset" class="icon" aria-label="Rewind trace"></button><input type="range" id="cursor" min="19" max="259" value="129" aria-label="Selected sample"><span class="mono" id="length"></span></div>
+</div>
+<aside class="panel inspector">
+<div class="sidehead"><h2>Model output</h2><span class="pill" id="flag"></span></div>
+<h3 id="fault"></h3><p id="reason"></p>
+<div class="bars" id="votes"></div>
+<div class="diag"><div class="micro">Current window</div><div id="numbers"></div></div>
+</aside>
+</div>
+<div class="panel settings diagsettings"><div class="fileinfo"><strong id="filename"></strong><p>10 Hz · Body-frame increments · Local processing</p></div>
+<button class="line" data-icon="dice" id="resample">New trace</button><button class="line" data-icon="export" id="raw">Trace CSV</button><button class="line" id="format" data-icon="help">CSV format</button></div>
+</section>
+<footer><span>VECTOR &nbsp; / &nbsp; DAY 075 &nbsp; <span>·</span> &nbsp; KRISH PATEL</span><span>Research simulator &nbsp; · &nbsp; No hardware connection</span></footer>
+</main>
+<dialog id="dialog"><div class="modalhead"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="Close"></button></div><div id="dialogBody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>/* bundle */</script>
+</body></html>

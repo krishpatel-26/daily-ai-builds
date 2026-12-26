@@ -1,0 +1,22 @@
+{
+  "grid": {
+    "width": 12,
+    "height": 8,
+    "obstacles": [
+      [4, 0], [4, 1], [4, 2], [4, 3],
+      [7, 4], [7, 5], [7, 6],
+      [2, 5], [3, 5], [4, 5]
+    ]
+  },
+  "robots": [
+    {"name": "AMR-01", "start": [0, 0], "battery_pct": 92, "reserve_pct": 18, "energy_per_step_pct": 0.42},
+    {"name": "AMR-02", "start": [0, 7], "battery_pct": 78, "reserve_pct": 20, "energy_per_step_pct": 0.38},
+    {"name": "AMR-03", "start": [11, 7], "battery_pct": 54, "reserve_pct": 22, "energy_per_step_pct": 0.30}
+  ],
+  "jobs": [
+    {"name": "LINE-A-DELIVERY", "goal": [10, 0], "priority": 5},
+    {"name": "PACKING-RETURN", "goal": [10, 6], "priority": 3},
+    {"name": "QC-PICKUP", "goal": [1, 4], "priority": 2},
+    {"name": "BUFFER-RESTOCK", "goal": [6, 2], "priority": 1}
+  ]
+}

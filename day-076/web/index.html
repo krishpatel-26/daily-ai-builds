@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoatLab · Robotics</title><style>/*CSS*/</style></head>
+<body>
+<header><div class="wrap row"><div class="logo"><svg viewBox="0 0 42 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 12 21 3l18 9-18 9z M3 20l18 9 18-9 M3 28l18 9 18-9"/></svg>CoatLab</div>
+<nav><button id="one" class="chosen">01 &nbsp; PassPlan</button><button id="two">02 &nbsp; PatchIQ</button></nav>
+<button id="help">Field guide ↗</button></div></header>
+<main class="wrap">
+<div class="headline row"><div><div class="micro">Robotics &nbsp; / &nbsp; Day 076</div><h1 id="title">Spray path simulation</h1></div><div class="actions"><button id="load">↑ &nbsp; Load CSV</button><input type="file" id="file" hidden accept=".csv"><button id="download">↓ &nbsp; Export</button></div></div>
+<div class="layout">
+<section class="screen">
+<div class="row top"><b id="caption">First coat</b><span id="probe">64 × 40 cells</span></div>
+<div class="canvas"><canvas id="plot" aria-label="Normalized coating thickness map"></canvas></div>
+<div class="key"><span>Thin</span><i></i><span>Thick</span><span class="target">Target 0.90–1.10</span></div>
+<div class="play row" id="motion"><button id="run" class="blue">▶ &nbsp; Play passes</button><input id="progress" type="range" min="0" max="1000" value="1000" aria-label="Sweep progress"><span id="pct">100%</span></div>
+<div class="switch" hidden id="modes"><button id="before">Input</button><button id="normal">Uniform</button><button id="smart" class="chosen">Optimized</button></div>
+</section>
+<aside>
+<div class="row"><h2 id="side">Sweep settings</h2><button id="reset">Reset</button></div>
+<label>First coat<select id="pattern"><option value="starved">Three weak passes</option><option value="patch">Intermittent delivery</option><option value="heavy">Heavy centre pass</option><option value="even">Uniform delivery</option><option value="csv" hidden>Imported grid</option></select></label>
+<div id="sliders"></div>
+<div id="message"></div>
+<button class="blue wide" id="next">Plan second coat →</button>
+</aside></div>
+<section class="summary" id="scores"></section>
+<footer class="row"><span>KRISH PATEL &nbsp; / &nbsp; COATLAB</span><span>Flat panel simulation · No robot connection</span></footer>
+</main>
+<dialog id="modal"><div class="row"><h2>Using CoatLab</h2><button id="close">Close ×</button></div>
+<p><b>PassPlan</b> simulates vertical sweeps across a flat panel. Each lane reverses direction. Play the path, scrub the timeline or select a delivery fault.</p>
+<p><b>PatchIQ</b> uses the complete first coat. It adjusts five segments per lane to reduce squared error around 1.00. Compare the result with uniform dosing at the same summed input. Existing excess cannot be removed.</p>
+<p>Import 40 numeric rows of 64 comma-separated values without headers. Each value is coverage divided by the target, between 0 and 5. Only import synthetic or already normalized measurements. Processing stays in the browser.</p>
+<p>All settings are dimensionless or in grid cells. These simplified simulations omit curvature, gun calibration, material physics, drying and robot constraints. Exports are for analysis only.</p></dialog>
+<script>/*JS*/</script></body></html>

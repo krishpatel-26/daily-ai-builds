@@ -1,0 +1,9 @@
+{
+  "units": 180,
+  "shift_seconds": 28800,
+  "stations": [
+    {"name":"Robot load/unload","cycle_seconds":18,"downtime_fraction":0.04},
+    {"name":"CNC machining","cycle_seconds":72,"downtime_fraction":0.08},
+    {"name":"Inspection","cycle_seconds":24,"downtime_fraction":0.02}
+  ]
+}

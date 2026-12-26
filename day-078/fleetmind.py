@@ -65,11 +65,21 @@ class Reservations:
             return False
         return True
 
-    def reserve(self, path: list[Cell]) -> None:
+    def reserve_cell(self, cell: Cell, start_t: int, end_t: int) -> None:
+        for t in range(start_t, end_t + 1):
+            self.vertices.add((cell, t))
+
+    def release_cell(self, cell: Cell) -> None:
+        self.vertices = {(p, t) for p, t in self.vertices if p != cell}
+
+    def reserve(self, path: list[Cell], hold_until: int = 0) -> None:
         for t, cell in enumerate(path):
             self.vertices.add((cell, t))
             if t:
                 self.edges.add((path[t - 1], cell, t))
+        # A completed robot remains parked at its goal for the planning horizon.
+        if path:
+            self.reserve_cell(path[-1], len(path), hold_until)
 
 
 class TimeExpandedAStar:
@@ -142,7 +152,11 @@ def dispatch(grid: Grid, robots: list[Robot], jobs: list[Job], max_time: int = 1
 
     # Stable ordering makes results reproducible; low battery robots are considered first.
     ordered_robots = sorted(robots, key=lambda r: (r.battery_pct - r.reserve_pct, r.name))
+    # Unplanned robots are treated as stationary obstacles at their initial poses.
     for robot in ordered_robots:
+        reservations.reserve_cell(robot.start, 0, planner.max_time)
+    for robot in ordered_robots:
+        reservations.release_cell(robot.start)
         candidates = []
         for job in pending:
             if job.name in used_jobs:
@@ -160,7 +174,7 @@ def dispatch(grid: Grid, robots: list[Robot], jobs: list[Job], max_time: int = 1
         if not candidates:
             continue
         _, job, path, remaining = min(candidates, key=lambda item: item[0])
-        reservations.reserve(path)
+        reservations.reserve(path, hold_until=planner.max_time)
         used_jobs.add(job.name)
         plans.append({
             "robot": robot.name,

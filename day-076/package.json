@@ -1,0 +1,7 @@
+{
+  "name":"coatlab",
+  "version":"1.0.0",
+  "private":true,
+  "engines":{"node":">=20"},
+  "scripts":{"test":"node --test tests/*.test.js","build":"node build.js","benchmark":"node benchmark.js"}
+}

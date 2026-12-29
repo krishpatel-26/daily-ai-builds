@@ -1,0 +1,12 @@
+{
+  "mission_id": "AMR-080-A",
+  "config": {"ack_timeout": 3},
+  "trace": [
+    {"tick": 0, "plc_ready": true, "permissive_ok": true},
+    {"tick": 1, "mission_request": true, "plc_ready": true, "permissive_ok": true},
+    {"tick": 2, "ack": true, "plc_ready": true, "permissive_ok": true},
+    {"tick": 3, "motion_enable": true, "plc_ready": true, "permissive_ok": true},
+    {"tick": 4, "motion_enable": true, "mission_complete": true, "plc_ready": true, "permissive_ok": true},
+    {"tick": 5, "mission_request": false, "plc_ready": true, "permissive_ok": true}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "station": {
+    "station_id": "CHARGE-02",
+    "target_pose": {"x": 4.0, "y": 2.0, "yaw": 0.0},
+    "approach_heading_rad": 0.0
+  },
+  "config": {
+    "position_tolerance_m": 0.08,
+    "heading_tolerance_deg": 4.0,
+    "approach_tolerance_deg": 8.0,
+    "stable_samples_required": 3,
+    "max_settling_speed_mps": 0.04,
+    "max_settling_yaw_rate_radps": 0.05,
+    "max_retries": 1
+  },
+  "samples": [
+    {"stamp": 2.0, "pose": {"x": 4.24, "y": 2.18, "yaw": 0.20}, "linear_speed_mps": 0.06, "yaw_rate_radps": 0.08},
+    {"stamp": 2.1, "pose": {"x": 4.18, "y": 2.12, "yaw": 0.16}, "linear_speed_mps": 0.05, "yaw_rate_radps": 0.06},
+    {"stamp": 2.2, "pose": {"x": 4.15, "y": 2.10, "yaw": 0.14}, "linear_speed_mps": 0.04, "yaw_rate_radps": 0.05}
+  ]
+}

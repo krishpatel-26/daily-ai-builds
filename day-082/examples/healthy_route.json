@@ -1,0 +1,14 @@
+{
+  "config": {
+    "max_cross_track_m": 0.45,
+    "stuck_timeout_s": 8.0,
+    "heartbeat_timeout_s": 2.0,
+    "completion_tolerance_m": 0.12
+  },
+  "samples": [
+    {"t_s": 0, "remaining_m": 12.0, "cross_track_m": 0.08, "heartbeat_age_s": 0.2, "nav2_status": "ACTIVE"},
+    {"t_s": 2, "remaining_m": 8.1, "cross_track_m": 0.10, "heartbeat_age_s": 0.3, "nav2_status": "ACTIVE"},
+    {"t_s": 4, "remaining_m": 3.2, "cross_track_m": 0.07, "heartbeat_age_s": 0.2, "nav2_status": "ACTIVE"},
+    {"t_s": 6, "remaining_m": 0.05, "cross_track_m": 0.03, "heartbeat_age_s": 0.2, "nav2_status": "SUCCEEDED"}
+  ]
+}

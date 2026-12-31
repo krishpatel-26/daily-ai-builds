@@ -1,0 +1,12 @@
+{
+  "config": {
+    "stuck_timeout_s": 6.0,
+    "heartbeat_timeout_s": 2.0
+  },
+  "samples": [
+    {"t_s": 0, "remaining_m": 7.0, "cross_track_m": 0.06, "heartbeat_age_s": 0.2, "nav2_status": "ACTIVE"},
+    {"t_s": 2, "remaining_m": 6.98, "cross_track_m": 0.08, "heartbeat_age_s": 0.3, "nav2_status": "ACTIVE"},
+    {"t_s": 4, "remaining_m": 6.97, "cross_track_m": 0.09, "heartbeat_age_s": 0.2, "nav2_status": "ACTIVE"},
+    {"t_s": 7, "remaining_m": 6.96, "cross_track_m": 0.11, "heartbeat_age_s": 0.2, "nav2_status": "ACTIVE"}
+  ]
+}

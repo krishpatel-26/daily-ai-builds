@@ -1,0 +1,13 @@
+{
+  "lease_s": 8,
+  "zones": [
+    {"name": "narrow_aisle_1", "capacity": 1}
+  ],
+  "events": [
+    {"action": "request", "robot_id": "AMR-01", "zone": "narrow_aisle_1", "request_id": "R-201", "priority": 1, "time_s": 0},
+    {"action": "request", "robot_id": "AMR-02", "zone": "narrow_aisle_1", "request_id": "R-202", "priority": 5, "time_s": 1},
+    {"action": "snapshot", "time_s": 9},
+    {"action": "request", "robot_id": "AMR-02", "zone": "narrow_aisle_1", "request_id": "R-203", "priority": 5, "time_s": 10}
+  ],
+  "end_time_s": 10
+}

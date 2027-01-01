@@ -1,0 +1,14 @@
+{
+  "lease_s": 12,
+  "zones": [
+    {"name": "aisle_A", "capacity": 1},
+    {"name": "transfer_bay", "capacity": 2}
+  ],
+  "events": [
+    {"action": "request", "robot_id": "AMR-01", "zone": "aisle_A", "request_id": "R-100", "priority": 2, "time_s": 0},
+    {"action": "release", "request_id": "R-100", "time_s": 5},
+    {"action": "request", "robot_id": "AMR-02", "zone": "aisle_A", "request_id": "R-101", "priority": 1, "time_s": 6},
+    {"action": "snapshot", "time_s": 7}
+  ],
+  "end_time_s": 7
+}

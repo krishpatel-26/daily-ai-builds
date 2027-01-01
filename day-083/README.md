@@ -7,8 +7,8 @@ FleetFlow is a dependency-free Python prototype for coordinating multiple autono
 - Shared zones such as narrow aisles, intersections and transfer corridors.
 - Capacity-limited reservations (capacity defaults to one).
 - Time-bounded leases with explicit release and expiry.
-- Priority-aware request ordering with FIFO tie-breaking.
-- Duplicate-request protection and unknown-robot validation.
+- Contention reporting when a zone is already fully reserved.
+- Duplicate-request protection and unknown-zone validation.
 - Structured decisions for GRANTED, QUEUED, DENIED and EXPIRED outcomes.
 
 ### Run

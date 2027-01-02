@@ -1,0 +1,9 @@
+{
+  "robots": ["AMR-01", "AMR-02", "AMR-03", "AMR-04"],
+  "waits_for": [
+    {"robot": "AMR-01", "waits_for": "AMR-02"},
+    {"robot": "AMR-02", "waits_for": "AMR-03"},
+    {"robot": "AMR-03", "waits_for": "AMR-01"},
+    {"robot": "AMR-04", "waits_for": "AMR-03"}
+  ]
+}
